@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.66" />
-        <PackageReference Include="Soenneker.PlanetScale.HttpClients" Version="11.0.78" />
+        <PackageReference Include="Soenneker.PlanetScale.HttpClients" Version="11.0.79" />
         <PackageReference Include="Soenneker.PlanetScale.OpenApiClient" Version="11.0.81" />
     </ItemGroup>
 </Project>
