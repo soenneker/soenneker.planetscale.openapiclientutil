@@ -20,13 +20,14 @@ public sealed class PlanetScaleOpenApiClientUtil : IPlanetScaleOpenApiClientUtil
 
     public PlanetScaleOpenApiClientUtil(IPlanetScaleOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<PlanetScaleOpenApiClient>(async token =>
+        _client = new AsyncSingleton<PlanetScaleOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IPlanetScaleOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("PlanetScale:ApiKey");
-            string authHeaderName = configuration["PlanetScale:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["PlanetScale:AuthHeaderValueTemplate"] ?? "{token}";
+            var apiKey = config.GetStringStrict("PlanetScale:ApiKey");
+            string authHeaderName = config["PlanetScale:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["PlanetScale:AuthHeaderValueTemplate"] ?? "{token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
