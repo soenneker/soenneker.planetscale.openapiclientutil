@@ -27,8 +27,8 @@ public sealed class PlanetScaleOpenApiClientUtil : IPlanetScaleOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("PlanetScale:ApiKey");
             string authHeaderName = config["PlanetScale:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["PlanetScale:AuthHeaderValueTemplate"] ?? "{token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["PlanetScale:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
                 httpClient: httpClient)
